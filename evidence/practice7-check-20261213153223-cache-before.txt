@@ -1,0 +1,62 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 348B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/alpine:3.22
+#2 ...
+
+#3 [internal] load metadata for docker.io/library/golang:1.25-alpine
+#3 DONE 0.9s
+
+#2 [internal] load metadata for docker.io/library/alpine:3.22
+#2 DONE 0.9s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 152B done
+#4 DONE 0.0s
+
+#5 [build 1/6] FROM docker.io/library/golang:1.25-alpine@sha256:1ae0735f00daffa3aaf1363a5184c0d2dc55c78e3db4ec70241cdac97bf84b59
+#5 resolve docker.io/library/golang:1.25-alpine@sha256:1ae0735f00daffa3aaf1363a5184c0d2dc55c78e3db4ec70241cdac97bf84b59 0.0s done
+#5 DONE 0.0s
+
+#6 [runtime 1/3] FROM docker.io/library/alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
+#6 resolve docker.io/library/alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 81B done
+#7 DONE 0.0s
+
+#8 [runtime 2/3] WORKDIR /app
+#8 CACHED
+
+#9 [build 2/6] WORKDIR /src
+#9 CACHED
+
+#10 [build 3/6] COPY go.mod go.sum ./
+#10 CACHED
+
+#11 [build 5/6] COPY main.go ./
+#11 CACHED
+
+#12 [build 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /notes .
+#12 CACHED
+
+#13 [build 4/6] RUN go mod download
+#13 CACHED
+
+#14 [runtime 3/3] COPY --from=build /notes /app/notes
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:151d9ffab907011ba893304ac782acd461c34e140d3902cf295b7107a27830e2 0.0s done
+#15 exporting config sha256:d520fc1de50f3585a8e4c33e2ef95606f46200acee9e7bcdd0a7afcf56e52497
+#15 exporting config sha256:d520fc1de50f3585a8e4c33e2ef95606f46200acee9e7bcdd0a7afcf56e52497 0.4s done
+#15 exporting attestation manifest sha256:c201ab68439783069b8b8434c5b835c15965f8de8d383f69d64ee4c69696b884 0.1s done
+#15 exporting manifest list sha256:c540e43111345244c2e2699bae2d72534e8f63db74623362b74ca6604f5dda6e 0.0s done
+#15 naming to docker.io/library/practice7-check-20261213153223:cache done
+#15 unpacking to docker.io/library/practice7-check-20261213153223:cache done
+#15 DONE 0.6s
