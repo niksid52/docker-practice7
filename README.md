@@ -135,6 +135,54 @@ curl.exe -i "$url/notes"
 
 Для остановки копии без удаления её тома: `docker compose -p $project down`. После ручных опытов удалите временную переменную порта командой `Remove-Item Env:APP_PORT -ErrorAction SilentlyContinue`.
 
+### Фактический результат 13 декабря 2026 года
+
+Финальная проверка выполнена из чистого локального Git-клона, коммит приложения `c95f7b6`, имя Compose `practice7-check-20261213153557`, порт хоста 18081. Полный вывод: [журнал](evidence/practice7-check-20261213153557.txt), [первая сборка](evidence/practice7-check-20261213153557-cache-before.txt), [сборка после правки](evidence/practice7-check-20261213153557-cache-after.txt).
+
+Опыт 1 — обе проверки готовности успешны, новый том пуст, POST и GET работают:
+
+```text
+Volume practice7-check-20261213153557_redis-data Created
+Container practice7-check-20261213153557-redis-1 Healthy
+Container practice7-check-20261213153557-app-1 Healthy
+{"notes":[]}
+POST status: 201
+{"text":"Persistent note for practice7-check-20261213153557"}
+{"notes":["Persistent note for practice7-check-20261213153557"]}
+```
+
+Опыт 2 — после добавления комментария в main.go:
+
+```text
+#10 [build 4/6] RUN go mod download
+#10 CACHED
+#11 [build 5/6] COPY main.go ./
+#11 DONE 0.3s
+#12 [build 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /notes .
+#12 DONE 17.3s
+```
+
+Вход установки зависимостей не изменился, а исходник и компиляция обработаны заново. Номера шагов могут различаться между сборками.
+
+Опыт 3 — том после `down` остался, после повторного `up` читается прежняя запись:
+
+```text
+practice7-check-20261213153557_redis-data
+{"notes":["Persistent note for practice7-check-20261213153557"]}
+```
+
+Опыт 4 — остановка только Redis приводит к 503; после восстановления снова читается запись без перезапуска app:
+
+```text
+GET with Redis stopped: HTTP 503
+{"error":"Database unavailable"}
+Redis unavailable at redis:6379: dial tcp: lookup redis: i/o timeout
+{"notes":["Persistent note for practice7-check-20261213153557"]}
+Recovery HTTP 200; app container was not restarted. ALL FOUR EXPERIMENTS PASSED.
+```
+
+Точная ошибка подключения и успешное восстановление зафиксированы в полном журнале. Логи app также показывают операции `POST /notes -> 201; Redis RPUSH notes` и `GET /notes -> 200; Redis LRANGE notes`.
+
 ### Автоматическое повторение
 
 Из основного репозитория в PowerShell 7 (`pwsh`), после коммита текущих изменений:

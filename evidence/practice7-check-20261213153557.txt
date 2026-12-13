@@ -1,0 +1,170 @@
+**********************
+PowerShell transcript start
+Start time: 20261213153558
+Username: WIN-1RA7PBTMO6B\User
+RunAs User: WIN-1RA7PBTMO6B\User
+Configuration Name: 
+Machine: WIN-1RA7PBTMO6B (Microsoft Windows NT 10.0.19045.0)
+Host Application: C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\powershell\pwsh.dll -NoProfile -File scripts/experiments.ps1
+Process ID: 13816
+PSVersion: 7.6.9
+PSEdition: Core
+GitCommitId: 7.6.9
+OS: Microsoft Windows 10.0.19045
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Transcript started, output file is C:\Users\User\Documents\ChatGPT\Git\docker-practice7\evidence\practice7-check-20261213153557.txt
+EXPERIMENT 1: fresh git clone, fresh Compose project practice7-check-20261213153557
+
+
+{"notes":[]}
+POST status: 201
+{"text":"Persistent note for practice7-check-20261213153557"}
+{"notes":["Persistent note for practice7-check-20261213153557"]}
+EXPERIMENT 2: cache after source-only change
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 348B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/golang:1.25-alpine
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/alpine:3.22
+#3 DONE 0.5s
+
+#4 [runtime 1/3] FROM docker.io/library/alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
+#4 resolve docker.io/library/alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f 0.1s done
+#4 DONE 0.1s
+
+#5 [build 1/6] FROM docker.io/library/golang:1.25-alpine@sha256:1ae0735f00daffa3aaf1363a5184c0d2dc55c78e3db4ec70241cdac97bf84b59
+#5 resolve docker.io/library/golang:1.25-alpine@sha256:1ae0735f00daffa3aaf1363a5184c0d2dc55c78e3db4ec70241cdac97bf84b59 0.1s done
+#5 DONE 0.1s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 152B 0.0s done
+#6 DONE 0.1s
+
+#7 [internal] load build context
+#7 transferring context: 81B done
+#7 DONE 0.0s
+
+#8 [build 5/6] COPY main.go ./
+#8 CACHED
+
+#9 [runtime 2/3] WORKDIR /app
+#9 CACHED
+
+#10 [build 2/6] WORKDIR /src
+#10 CACHED
+
+#11 [build 3/6] COPY go.mod go.sum ./
+#11 CACHED
+
+#12 [build 4/6] RUN go mod download
+#12 CACHED
+
+#13 [build 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /notes .
+#13 CACHED
+
+#14 [runtime 3/3] COPY --from=build /notes /app/notes
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:4d44693d50c78d044e67bfb5c0802e7af76d4dcdffb85f29cfa81392b5a98c74 0.1s done
+#15 exporting config sha256:2d477c3b206255a1e698d8d5a852f8cf1173b68c34aa27c42378c122efd5138c
+#15 exporting config sha256:2d477c3b206255a1e698d8d5a852f8cf1173b68c34aa27c42378c122efd5138c 0.1s done
+#15 exporting attestation manifest sha256:2e3bd23fd2032ce14f4c7d5f1e850b3143a77578933f99c744ee342faf4611a0 0.0s done
+#15 exporting manifest list sha256:b8ad925f191eb3237c917a94de8e49fb07d071055213fa29831ff71682251bca 0.0s done
+#15 naming to docker.io/library/practice7-check-20261213153557:cache
+#15 naming to docker.io/library/practice7-check-20261213153557:cache done
+#15 unpacking to docker.io/library/practice7-check-20261213153557:cache 0.0s done
+#15 DONE 0.4s
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 348B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.25-alpine
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/alpine:3.22
+#3 DONE 0.5s
+
+#4 [runtime 1/3] FROM docker.io/library/alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
+#4 resolve docker.io/library/alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f 0.1s done
+#4 DONE 0.1s
+
+#5 [build 1/6] FROM docker.io/library/golang:1.25-alpine@sha256:1ae0735f00daffa3aaf1363a5184c0d2dc55c78e3db4ec70241cdac97bf84b59
+#5 resolve docker.io/library/golang:1.25-alpine@sha256:1ae0735f00daffa3aaf1363a5184c0d2dc55c78e3db4ec70241cdac97bf84b59 0.1s done
+#5 DONE 0.1s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 152B done
+#6 DONE 0.1s
+
+#7 [internal] load build context
+#7 transferring context: 2.89kB done
+#7 DONE 0.1s
+
+#8 [build 2/6] WORKDIR /src
+#8 CACHED
+
+#9 [build 3/6] COPY go.mod go.sum ./
+#9 CACHED
+
+#10 [build 4/6] RUN go mod download
+#10 CACHED
+
+#11 [build 5/6] COPY main.go ./
+#11 DONE 0.3s
+
+#12 [build 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /notes .
+#12 ...
+
+#13 [runtime 2/3] WORKDIR /app
+#13 CACHED
+
+#12 [build 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /notes .
+#12 DONE 17.3s
+
+#14 [runtime 3/3] COPY --from=build /notes /app/notes
+#14 DONE 0.0s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 0.4s done
+#15 exporting manifest sha256:c0e63f268f87443503fcb7ca70ddd929638940f8c43645ef017d59d44541e6c7 0.0s done
+#15 exporting config sha256:0839d712642a675117f19288758808f0ad7dacfbc5a7fa9edcdb64d307dd395f 0.0s done
+#15 exporting attestation manifest sha256:9ed512bb01621a0116e68785f3ad88c5cf8835757bf5ede91fc3aa965530c7dd 0.0s done
+#15 exporting manifest list sha256:e2717336d9942d46a193a997012454441cc336bc8138b0550172ad08e6e6c4ed 0.0s done
+#15 naming to docker.io/library/practice7-check-20261213153557:cache done
+#15 unpacking to docker.io/library/practice7-check-20261213153557:cache 0.1s done
+#15 DONE 0.5s
+EXPERIMENT 3: recreate containers, retain named volume
+
+
+
+{"notes":["Persistent note for practice7-check-20261213153557"]}
+EXPERIMENT 4: stop only Redis, diagnose and recover
+
+
+GET with Redis stopped: HTTP 503
+{"error":"Database unavailable"}
+
+
+{"notes":["Persistent note for practice7-check-20261213153557"]}
+Recovery HTTP 200; app container was not restarted. ALL FOUR EXPERIMENTS PASSED.
+
+
+**********************
+PowerShell transcript end
+End time: 20261213153722
+**********************

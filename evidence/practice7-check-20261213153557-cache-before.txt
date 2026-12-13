@@ -1,0 +1,60 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 348B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/golang:1.25-alpine
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/alpine:3.22
+#3 DONE 0.5s
+
+#4 [runtime 1/3] FROM docker.io/library/alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
+#4 resolve docker.io/library/alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f 0.1s done
+#4 DONE 0.1s
+
+#5 [build 1/6] FROM docker.io/library/golang:1.25-alpine@sha256:1ae0735f00daffa3aaf1363a5184c0d2dc55c78e3db4ec70241cdac97bf84b59
+#5 resolve docker.io/library/golang:1.25-alpine@sha256:1ae0735f00daffa3aaf1363a5184c0d2dc55c78e3db4ec70241cdac97bf84b59 0.1s done
+#5 DONE 0.1s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 152B 0.0s done
+#6 DONE 0.1s
+
+#7 [internal] load build context
+#7 transferring context: 81B done
+#7 DONE 0.0s
+
+#8 [build 5/6] COPY main.go ./
+#8 CACHED
+
+#9 [runtime 2/3] WORKDIR /app
+#9 CACHED
+
+#10 [build 2/6] WORKDIR /src
+#10 CACHED
+
+#11 [build 3/6] COPY go.mod go.sum ./
+#11 CACHED
+
+#12 [build 4/6] RUN go mod download
+#12 CACHED
+
+#13 [build 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /notes .
+#13 CACHED
+
+#14 [runtime 3/3] COPY --from=build /notes /app/notes
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:4d44693d50c78d044e67bfb5c0802e7af76d4dcdffb85f29cfa81392b5a98c74 0.1s done
+#15 exporting config sha256:2d477c3b206255a1e698d8d5a852f8cf1173b68c34aa27c42378c122efd5138c
+#15 exporting config sha256:2d477c3b206255a1e698d8d5a852f8cf1173b68c34aa27c42378c122efd5138c 0.1s done
+#15 exporting attestation manifest sha256:2e3bd23fd2032ce14f4c7d5f1e850b3143a77578933f99c744ee342faf4611a0 0.0s done
+#15 exporting manifest list sha256:b8ad925f191eb3237c917a94de8e49fb07d071055213fa29831ff71682251bca 0.0s done
+#15 naming to docker.io/library/practice7-check-20261213153557:cache
+#15 naming to docker.io/library/practice7-check-20261213153557:cache done
+#15 unpacking to docker.io/library/practice7-check-20261213153557:cache 0.0s done
+#15 DONE 0.4s
